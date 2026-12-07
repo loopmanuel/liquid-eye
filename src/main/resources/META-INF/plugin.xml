@@ -1,19 +1,63 @@
 <!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
 <idea-plugin>
     <id>com.github.loopmanuel.liquideye</id>
-    <name>liquid-eye</name>
-    <vendor>loopmanuel</vendor>
+    <name>Liquid Eye</name>
+    <vendor url="https://github.com/loopmanuel/liquid-eye">loopmanuel</vendor>
     <description><![CDATA[
-        <p><b>liquid-eye</b> is a repository that provides a pure template to make it easier to create a new plugin project.</p>
-        <p>The main goal of this template is to speed up the setup phase of plugin development for both new and experienced developers by preconfiguring the project scaffold and CI, linking to the proper documentation pages, and keeping everything organized.</p>
+        <p>Liquid template support for Shopify theme development in WebStorm, powered by Shopify's official theme language server.</p>
+        <ul>
+            <li>Syntax highlighting for <code>.liquid</code> files, with HTML, CSS and JavaScript support kept around the Liquid code</li>
+            <li><code>.css.liquid</code>, <code>.scss.liquid</code> and <code>.js.liquid</code> files</li>
+            <li>Completions for tags, filters, objects, translation keys, snippets and <code>{% schema %}</code>, always based on the latest Shopify docs</li>
+            <li>Hover documentation with shopify.dev links</li>
+            <li>Theme Check diagnostics and quick fixes</li>
+            <li>Formatting with Prettier and <code>@shopify/prettier-plugin-liquid</code></li>
+            <li>JSON, JavaScript and CSS inside <code>{% schema %}</code>, <code>{% javascript %}</code> and <code>{% stylesheet %}</code></li>
+            <li>Liquid highlighting in <code>liquid`…`</code> template literals in JavaScript and TypeScript</li>
+            <li>Live templates for common tags and a section schema</li>
+        </ul>
+        <h3>Requirements</h3>
+        <ul>
+            <li>Shopify CLI (needs Node.js 22.12+), installed globally: <code>npm install -g @shopify/cli@latest</code>
+                (or <code>brew tap shopify/shopify &amp;&amp; brew install shopify-cli</code> on macOS). A project-local
+                <code>npm i -D @shopify/cli</code> also works in trusted projects.</li>
+            <li>For formatting: <code>npm i -D prettier @shopify/prettier-plugin-liquid</code> in the theme.</li>
+            <li>Open the theme root (the folder with <code>assets/</code> and <code>snippets/</code>) as the project.</li>
+        </ul>
+        <p>Set a custom CLI path in <b>Settings | Languages &amp; Frameworks | Shopify Liquid</b>.
+            Disable JetBrains' Liquid and Liquid Hero plugins: they also handle <code>.liquid</code> files.</p>
+        <p><small>Liquid Eye is an independent project, not affiliated with or endorsed by Shopify Inc.
+            Shopify is a trademark of Shopify Inc.</small></p>
     ]]></description>
 
     <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.xml</depends>
+    <depends>com.intellij.modules.lsp</depends>
+    <depends>JavaScript</depends>
 
-    <resource-bundle>messages.MyBundle</resource-bundle>
+    <!-- These also claim *.liquid; Liquid Hero also registers the same "Liquid" language ID. -->
+    <incompatible-with>com.intellij.lang.liquid</incompatible-with>
+    <incompatible-with>dev.liquidhero</incompatible-with>
 
     <extensions defaultExtensionNs="com.intellij">
-        <toolWindow factoryClass="com.github.loopmanuel.liquideye.toolWindow.MyToolWindowFactory" id="MyToolWindow"/>
-        <postStartupActivity implementation="com.github.loopmanuel.liquideye.startup.MyProjectActivity" />
+        <fileType name="Liquid" language="Liquid" extensions="liquid" fieldName="INSTANCE"
+                  implementationClass="com.github.loopmanuel.liquideye.LiquidFileType"/>
+        <lang.parserDefinition language="Liquid" implementationClass="com.github.loopmanuel.liquideye.LiquidParserDefinition"/>
+        <lang.fileViewProviderFactory language="Liquid" implementationClass="com.github.loopmanuel.liquideye.LiquidFileViewProviderFactory"/>
+        <lang.syntaxHighlighterFactory language="Liquid" implementationClass="com.github.loopmanuel.liquideye.LiquidSyntaxHighlighterFactory"/>
+        <editorHighlighterProvider filetype="Liquid" implementationClass="com.github.loopmanuel.liquideye.LiquidEditorHighlighterProvider"/>
+
+        <languageInjector implementation="com.github.loopmanuel.liquideye.LiquidBodyInjector"/>
+        <!-- first: WebStorm otherwise injects HTML into literals that start with a tag -->
+        <multiHostInjector implementation="com.github.loopmanuel.liquideye.LiquidTemplateLiteralInjector" order="first"/>
+
+        <platform.lsp.integrationProvider implementation="com.github.loopmanuel.liquideye.LiquidLspProvider"/>
+        <formattingService implementation="com.github.loopmanuel.liquideye.LiquidFormatter"/>
+        <notificationGroup id="Liquid" displayType="BALLOON"/>
+        <applicationConfigurable parentId="language" instance="com.github.loopmanuel.liquideye.LiquidConfigurable"
+                                 id="com.github.loopmanuel.liquideye.settings" displayName="Shopify Liquid"/>
+
+        <defaultLiveTemplates file="/liveTemplates/Liquid.xml"/>
+        <liveTemplateContext contextId="LIQUID" implementation="com.github.loopmanuel.liquideye.LiquidTemplateContext"/>
     </extensions>
 </idea-plugin>

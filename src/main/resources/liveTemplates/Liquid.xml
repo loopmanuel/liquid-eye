@@ -1,0 +1,60 @@
+<templateSet group="Liquid">
+  <template name="if" value="{% if $COND$ %}&#10;  $END$&#10;{% endif %}" description="{% if %} block" toReformat="false" toShortenFQNames="false">
+    <variable name="COND" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context><option name="LIQUID" value="true"/></context>
+  </template>
+  <template name="unless" value="{% unless $COND$ %}&#10;  $END$&#10;{% endunless %}" description="{% unless %} block" toReformat="false" toShortenFQNames="false">
+    <variable name="COND" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context><option name="LIQUID" value="true"/></context>
+  </template>
+  <template name="case" value="{% case $VAR$ %}&#10;  {% when $VALUE$ %}&#10;    $END$&#10;{% endcase %}" description="{% case %} block" toReformat="false" toShortenFQNames="false">
+    <variable name="VAR" expression="" defaultValue="" alwaysStopAt="true"/>
+    <variable name="VALUE" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context><option name="LIQUID" value="true"/></context>
+  </template>
+  <template name="for" value="{% for $ITEM$ in $COLLECTION$ %}&#10;  $END$&#10;{% endfor %}" description="{% for %} loop" toReformat="false" toShortenFQNames="false">
+    <variable name="ITEM" expression="" defaultValue="&quot;item&quot;" alwaysStopAt="true"/>
+    <variable name="COLLECTION" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context><option name="LIQUID" value="true"/></context>
+  </template>
+  <template name="capture" value="{% capture $NAME$ %}$END${% endcapture %}" description="{% capture %} block" toReformat="false" toShortenFQNames="false">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context><option name="LIQUID" value="true"/></context>
+  </template>
+  <template name="form" value="{% form '$TYPE$' %}&#10;  $END$&#10;{% endform %}" description="{% form %} block" toReformat="false" toShortenFQNames="false">
+    <variable name="TYPE" expression="" defaultValue="&quot;product&quot;" alwaysStopAt="true"/>
+    <context><option name="LIQUID" value="true"/></context>
+  </template>
+  <template name="paginate" value="{% paginate $ARRAY$ by $SIZE$ %}&#10;  $END$&#10;{% endpaginate %}" description="{% paginate %} block" toReformat="false" toShortenFQNames="false">
+    <variable name="ARRAY" expression="" defaultValue="" alwaysStopAt="true"/>
+    <variable name="SIZE" expression="" defaultValue="&quot;12&quot;" alwaysStopAt="true"/>
+    <context><option name="LIQUID" value="true"/></context>
+  </template>
+  <template name="render" value="{% render '$SNIPPET$'$END$ %}" description="{% render %} a snippet" toReformat="false" toShortenFQNames="false">
+    <variable name="SNIPPET" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context><option name="LIQUID" value="true"/></context>
+  </template>
+  <template name="section" value="{% section '$NAME$' %}" description="{% section %}" toReformat="false" toShortenFQNames="false">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context><option name="LIQUID" value="true"/></context>
+  </template>
+  <template name="liquid" value="{% liquid&#10;  $END$&#10;%}" description="{% liquid %} multi-line tag" toReformat="false" toShortenFQNames="false">
+    <context><option name="LIQUID" value="true"/></context>
+  </template>
+  <template name="raw" value="{% raw %}$END${% endraw %}" description="{% raw %} block" toReformat="false" toShortenFQNames="false">
+    <context><option name="LIQUID" value="true"/></context>
+  </template>
+  <template name="comment" value="{% comment %}$END${% endcomment %}" description="{% comment %} block" toReformat="false" toShortenFQNames="false">
+    <context><option name="LIQUID" value="true"/></context>
+  </template>
+  <template name="stylesheet" value="{% stylesheet %}&#10;  $END$&#10;{% endstylesheet %}" description="{% stylesheet %} block" toReformat="false" toShortenFQNames="false">
+    <context><option name="LIQUID" value="true"/></context>
+  </template>
+  <template name="javascript" value="{% javascript %}&#10;  $END$&#10;{% endjavascript %}" description="{% javascript %} block" toReformat="false" toShortenFQNames="false">
+    <context><option name="LIQUID" value="true"/></context>
+  </template>
+  <template name="schema" value="{% schema %}&#10;{&#10;  &quot;name&quot;: &quot;$NAME$&quot;,&#10;  &quot;settings&quot;: [$END$],&#10;  &quot;presets&quot;: [{ &quot;name&quot;: &quot;$NAME$&quot; }]&#10;}&#10;{% endschema %}" description="Section {% schema %} skeleton" toReformat="false" toShortenFQNames="false">
+    <variable name="NAME" expression="" defaultValue="" alwaysStopAt="true"/>
+    <context><option name="LIQUID" value="true"/></context>
+  </template>
+</templateSet>
